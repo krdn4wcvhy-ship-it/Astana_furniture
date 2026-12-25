@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кухни и шкафы на заказ в Астане</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eeece7;--ink:#1d1a16;--dark:#141311;--oak:#b98a55;--mute:#8b857c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;mix-blend-mode:difference;color:#fff}
+nav a{color:inherit;text-decoration:none;border:1px solid;border-radius:99px;padding:9px 18px}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+h2{font-size:clamp(2rem,5.5vw,5rem);font-weight:500;letter-spacing:-.035em;line-height:1.05}
+.bgimg{position:absolute;inset:0;background:linear-gradient(135deg,#8a6a4a,#2b241d) center/cover}
+
+#hero{height:100svh;position:relative;overflow:hidden;color:#fff}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#000a)}
+#giant{position:absolute;z-index:1;left:3vw;bottom:14vh;font-weight:800;letter-spacing:-.045em;line-height:1.16;white-space:nowrap;text-transform:lowercase}
+#giant .ghost{visibility:hidden;display:inline-block}
+#giant div{position:absolute;top:0;height:100%;overflow:hidden}
+#giant div span{position:absolute;top:0;transform:translateY(105%);transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+#giant.in div span{transform:none}
+#hero p{position:absolute;z-index:1;left:4vw;right:4vw;bottom:6vh;max-width:32em}
+
+#fan{height:480vh;position:relative}
+#fan h2{position:absolute;top:15%;left:5vw;right:5vw;text-align:center}
+#fan h2 em{font-style:normal;color:var(--mute)}
+.card{position:absolute;left:0;top:0;border-radius:14px;box-shadow:0 12px 36px #1d1a1633;background:#a88762 center/cover;will-change:transform}
+
+#win{height:320vh;position:relative}
+#win .box{position:absolute;inset:0;overflow:hidden}
+#win h2{position:absolute;left:5vw;right:5vw;bottom:8vh;color:#fff;text-shadow:0 2px 30px #000a;opacity:0;transform:translateY(30px);transition:.7s}
+#win h2.on{opacity:1;transform:none}
+
+#mat{height:420vh;position:relative;color:#fff}
+#mat .layer{position:absolute;inset:0}
+#mat .layer::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,#000b)}
+#mat .cap{position:absolute;left:5vw;right:5vw;bottom:7vh}
+#mat .cap p{max-width:30em;margin-top:10px}
+.dots{display:flex;gap:8px;margin-top:22px}
+.dots i{height:3px;width:48px;background:#fff5}
+.dots i.on{background:#fff}
+
+#line{height:420vh;position:relative;background:var(--dark);color:#f3efe8}
+#track{position:absolute;left:0;top:42%;display:flex;align-items:center;gap:.35em;white-space:nowrap;font-size:clamp(2.6rem,7vw,6rem);letter-spacing:-.035em;will-change:transform}
+#track .c{display:inline-block;opacity:0;transform:translateY(.55em) rotate(14deg);transition:.5s cubic-bezier(.2,.7,.3,1)}
+#track .c.on{opacity:1;transform:none}
+.tag{font-size:.36em;padding:.4em .8em;border-radius:.3em;color:var(--ink);background:#d9b98c;transform:scale(0) rotate(-14deg);transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.tag.on{transform:rotate(-7deg)}
+.shot{width:1.7em;height:1.15em;border-radius:.18em;background:#a88762 center/cover;transform:scale(0) rotate(-14deg);transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.shot.on{transform:rotate(5deg)}
+
+#price{padding:14vh 5vw;display:grid;gap:6vw;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));max-width:1200px;margin:auto}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px}
+.opt button{font:inherit;border:1px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:11px 20px;cursor:pointer}
+.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=range]{width:100%;accent-color:var(--oak)}
+.total{background:var(--dark);color:#fff;border-radius:22px;padding:34px}
+output{display:block;font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;margin:8px 0}
+.send{width:100%;margin-top:20px;border:0;border-radius:99px;padding:17px;background:var(--oak);font:inherit;cursor:pointer}
+footer{padding:30px 5vw;color:var(--mute);font-size:14px}
+:focus-visible{outline:3px solid var(--oak);outline-offset:3px}
+</style>
+</head>
+<body>
+<nav><b>[Мастерская]</b><a href="#price">Рассчитать</a></nav>
+
+<header id="hero">
+<div class="bgimg" data-img="0"></div>
+<div id="giant" aria-label="кухни"></div>
+<p>Мебель на заказ в Астане. Замер, проект, изготовление и установка.</p>
+</header>
+
+<section id="fan"><div class="pin" id="stage"><h2><em>От</em> замера <em>до</em> готовой кухни</h2></div></section>
+
+<section id="win"><div class="pin"><div class="box" id="box"><div class="bgimg" data-img="3" id="winimg"></div></div><h2 id="winh">Проект под вашу стену, а не под каталог</h2></div></section>
+
+<section id="mat"><div class="pin">
+<div class="layer"><div class="bgimg" data-img="1"></div></div>
+<div class="layer"><div class="bgimg" data-img="2"></div></div>
+<div class="layer"><div class="bgimg" data-img="3"></div></div>
+<div class="layer"><div class="bgimg" data-img="5"></div></div>
+<div class="cap" style="z-index:2"><h2 id="mt"></h2><p id="mp"></p><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+</div></section>
+
+<section id="line"><div class="pin"><div id="track">
+<span class="w">Замеряем</span><span class="tag">бесплатно? уточнить</span><span class="shot" data-img="4"></span><span class="w">чертим,</span><span class="tag">ваш размер</span><span class="w">режем,</span><span class="shot" data-img="1"></span><span class="w">собираем</span><span class="tag">на месте</span><span class="shot" data-img="2"></span><span class="w">и убираем за собой.</span>
+</div></div></section>
+
+<section id="price">
+<div>
+<h2>Ваша цена</h2>
+<div class="opt" data-k="t"><button aria-pressed="true" data-v="120000">Кухня</button><button aria-pressed="false" data-v="90000">Шкаф</button><button aria-pressed="false" data-v="100000">Гардеробная</button></div>
+<div class="opt" data-k="m"><button aria-pressed="true" data-v="1">ЛДСП</button><button aria-pressed="false" data-v="1.35">МДФ</button><button aria-pressed="false" data-v="1.8">Шпон</button></div>
+<label>Длина: <b id="lv"></b> м<input id="len" type="range" min="1" max="8" step="0.5" value="3"></label>
+</div>
+<div class="total">Ориентировочно<output id="sum"></output>Цены для примера. Точную называют после замера.<button class="send" id="send">Отправить в WhatsApp</button></div>
+</section>
+<footer>Демо-версия. Фото из Unsplash, это не работы мастерской.</footer>
+
+<script>
+const PHONE=''; // номер мастерской, например 77001234567
+// ФОТО: замените ссылки на фото клиента, порядок сохраняется
+const IMG=['_mHaBgbbHZU','XTy0YcOLynA','3gMTVySU4rs','AQl-J19ocWE','avPVKD07Fcg','irJRM_ZCQ6M'].map(i=>`https://unsplash.com/photos/${i}/download?force=true&w=1600`);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=x=>Math.min(1,Math.max(0,x)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const paint=(el,i)=>el.style.backgroundImage=`url("${IMG[i]}"),linear-gradient(135deg,#8a6a4a,#2b241d)`;
+$$('[data-img]').forEach(e=>paint(e,+e.dataset.img));
+
+// гигантское слово из полос
+function giant(){
+const g=$('#giant'),word='кухни';g.innerHTML=`<span class="ghost">${word}</span>`;g.style.fontSize='100px';
+g.style.fontSize=100*innerWidth*.93/g.firstChild.offsetWidth+'px';
+const w=g.firstChild.offsetWidth,sw=Math.max(8,innerWidth/55);
+for(let i=0;i*sw<w;i++){const d=document.createElement('div');d.style.cssText=`left:${i*sw}px;width:${sw+.7}px`;
+d.innerHTML=`<span style="left:${-i*sw}px;transition-delay:${(i*9301+49297)%233280/233280*.45}s">${word}</span>`;g.appendChild(d)}
+setTimeout(()=>g.classList.add('in'),80)}
+(document.fonts?document.fonts.load('800 100px "Inter Tight"','кухни'):Promise.resolve()).then(giant,giant);
+
+// веер -> стопка -> колесо
+const stage=$('#stage'),cards=Array.from({length:10},(_,i)=>{const c=document.createElement('div');c.className='card';paint(c,i%IMG.length);stage.appendChild(c);return c});
+function fan(p){
+const W=stage.clientWidth,H=stage.clientHeight,cw=Math.min(W*.34,H*.25),R=Math.max(W*.85,cw*5),step=2*Math.asin(1.06*cw/(2*R));
+const a=ease(clamp((p-.1)/.2)),b=ease(clamp((p-.34)/.2)),rot=lerp(3,-3,ease(clamp((p-.56)/.42)));
+cards.forEach((c,i)=>{c.style.width=cw+'px';c.style.height=cw*1.32+'px';
+const arc=(off,y)=>{const t=(i-4.5+off)*step;return[W/2+R*Math.sin(t),H*y+R*(1-Math.cos(t)),t*57.3]};
+const f=arc(0,.66),pile=[W/2+((i%3)-1)*cw*.1,H*.68,(i%2?1:-1)*(3+i*1.4)],wh=arc(rot,.68);
+const [x,y,r]=f.map((v,k)=>lerp(lerp(v,pile[k],a),wh[k],b));
+c.style.transform=`translate(${x-cw/2}px,${y-cw*.66}px) rotate(${r}deg)`})}
+
+const M=[['Дерево','Тёплый рисунок и матовая поверхность.'],['Светлые фасады','Визуально расширяют небольшую кухню.'],['Остров и камень','Больше рабочей поверхности и место, где собирается семья.'],['Встроенные шкафы','От пола до потолка, без пыльных щелей сверху.']];
+const layers=$$('#mat .layer'),dots=$$('.dots i');let cur=-1;
+function mat(p){const q=p*3.3;layers.forEach((l,i)=>{if(i)l.style.clipPath=`inset(${(1-ease(clamp(q-(i-1))))*100}% 0 0 0)`});
+const n=Math.min(3,Math.max(0,Math.round(q)));if(n!==cur){cur=n;$('#mt').textContent=M[n][0];$('#mp').textContent=M[n][1];dots.forEach((d,i)=>d.classList.toggle('on',i===n))}}
+
+function win(p){const k=1-ease(clamp(p/.65));
+$('#box').style.clipPath=`inset(${k*34}% ${k*30}% round ${k*22}px)`;
+$('#winimg').style.transform=`scale(${1+k*.25})`;
+$('#winh').classList.toggle('on',p>.6)}
+
+// строка манифеста
+$$('#track .w').forEach(w=>w.innerHTML=[...w.textContent].map(c=>`<span class="c">${c===' '?'&nbsp;':c}</span>`).join(''));
+const track=$('#track'),items=$$('#track .c,#track .tag,#track .shot');
+function line(p,top){const W=innerWidth,x=lerp(W*.08,-(track.scrollWidth-W*.92),p);track.style.transform=`translateX(${x}px)`;
+if(top<innerHeight*.3)items.forEach(e=>{const el=e.classList.contains('c')?e.parentNode:e;if(el.offsetLeft+(el===e?0:e.offsetLeft-el.offsetLeft)+x<W*.9)e.classList.add('on')})}
+
+const parts=[['#fan',fan],['#win',win],['#mat',mat],['#line',line]].map(([s,fn])=>({el:$(s),fn,v:0}));
+function frame(){
+parts.forEach(s=>{const r=s.el.getBoundingClientRect(),t=clamp(-r.top/(r.height-innerHeight));
+s.v+=(t-s.v)*(calm?1:.1);s.fn(s.v,r.top)});
+requestAnimationFrame(frame)}
+frame();
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;giant()}});
+
+// калькулятор
+const val=k=>+$(`[data-k=${k}] [aria-pressed=true]`).dataset.v;
+function calc(){$('#lv').textContent=$('#len').value;$('#sum').textContent=Math.round(val('t')*val('m')*$('#len').value).toLocaleString('ru-RU')+' ₸'}
+$$('.opt button').forEach(b=>b.onclick=()=>{[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));calc()});
+$('#len').oninput=calc;calc();
+$('#send').onclick=()=>{if(!PHONE){$('#send').textContent='Демо: номер не подключён';return}
+const t=$('[data-k=t] [aria-pressed=true]').textContent,m=$('[data-k=m] [aria-pressed=true]').textContent;
+window.open(`https://wa.me/${PHONE}?text=`+encodeURIComponent(`Здравствуйте! ${t}, ${m}, ${$('#len').value} м. Расчёт: ${$('#sum').textContent}`),'_blank')};
+</script>
+</body>
+</html>
